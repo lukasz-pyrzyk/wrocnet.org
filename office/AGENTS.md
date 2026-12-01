@@ -22,5 +22,5 @@
 
 ## Materiały i procedury
 - [README archiwum](content/README.md): zapis treści, nazewnictwo, statusy i przykłady. Archiwalne publikacje pokazują kontekst, nie ustanawiają aktualnych zasad.
-- Tylko przy pracy nad grafiką czytaj [warsztat grafik](WORKFLOWS.md#identyfikacja-wizualna); przy slajdach [warsztat prezentacji](WORKFLOWS.md#prezentacje-powerpoint). Nie ładuj technicznych procedur do zwykłego zadania redakcyjnego.
+- Tylko przy pracy nad grafiką czytaj [warsztat grafik](WORKFLOWS.md#identyfikacja-wizualna); przy slajdach [warsztat prezentacji](WORKFLOWS.md#prezentacje). Nie ładuj technicznych procedur do zwykłego zadania redakcyjnego.
 - Zmiany strony i walidacja: [Website Admin](../.github/agents/wrocnet-website-admin.agent.md).

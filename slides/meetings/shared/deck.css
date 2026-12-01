@@ -1,0 +1,125 @@
+/* Wroc.NET opening deck - 1280 x 720, used with reveal.js (no theme). */
+:root {
+  --bg: #160e22;
+  --panel: #291a35;
+  --feature: #4a1b57;
+  --violet: #e9a4f4;
+  --purple: #d9b7e8;
+  --signal: #f13bb8;
+  --muted: #dacce0;
+  --line: #49314f;
+  --ink: #fff;
+}
+
+.reveal-viewport { background: var(--bg); }
+.reveal { font-family: Arial, Helvetica, sans-serif; color: var(--ink); font-size: 24px; }
+.reveal .slides { text-align: left; }
+.reveal .slides > section { padding: 0; height: 720px; }
+.reveal img { margin: 0; max-width: none; max-height: none; }
+.reveal h1, .reveal h2, .reveal h3, .reveal p { margin: 0; font-weight: 700; line-height: 1.15; }
+.reveal p { font-weight: 400; }
+
+/* Every slide: full-bleed frame, top gradient bar, footer. */
+.frame { position: absolute; inset: 0; overflow: hidden; background: var(--bg); padding: 38px 75px 0; box-sizing: border-box; }
+.frame.photo { background: var(--bg) center / cover no-repeat; }
+.frame.photo::before { content: ""; position: absolute; inset: 0; background: rgb(22 14 34 / var(--dim, 25%)); }
+.frame > * { position: relative; }
+.bar { position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, var(--signal), var(--feature)); z-index: 2; }
+.footer { position: absolute; left: 75px; bottom: 14px; font-size: 12px; color: var(--muted); z-index: 2; }
+.reveal .slide-number { top: 38px; right: 75px; bottom: auto; left: auto; background: none; color: var(--purple); font: 700 32px Arial, sans-serif; }
+.reveal .slide-number a { text-decoration: none; color: inherit; }
+.reveal.hide-number .slide-number { display: none !important; }
+.reveal .progress { color: var(--signal); }
+
+.kicker { font-size: 15px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--violet); }
+.kicker.signal { color: var(--signal); }
+.reveal .title { font-size: 43px; margin-top: 16px; max-width: 1040px; }
+.lead { font-size: 23px; color: var(--muted); margin-top: 16px; }
+.violet { color: var(--violet); }
+.signal { color: var(--signal); }
+.muted { color: var(--muted); }
+.center { text-align: center; }
+.card { background: var(--panel); border-radius: 14px; }
+.portrait { border-radius: 50%; object-fit: cover; display: block; background: var(--panel); }
+.logo-box { background: #fff; border-radius: 10px; display: flex; align-items: center; justify-content: center; padding: 12px 18px; box-sizing: border-box; height: 100%; }
+.reveal .logo-box img { height: 100%; width: auto; max-width: var(--lw, 280px); object-fit: contain; }
+
+/* Cover */
+.cover .side { position: absolute; top: 0; right: 0; width: 458px; height: 720px; background: center / cover no-repeat; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; }
+.cover .side .logo { position: absolute; top: 50px; right: 80px; width: 105px; }
+.cover .side figure { margin: 0; text-align: center; }
+.cover .side .portrait { width: 180px; height: 180px; margin: 0 auto 12px; border: 4px solid rgb(255 255 255 / 15%); }
+.cover .side figcaption { font-size: 21px; font-weight: 700; }
+.cover .talks { margin-top: 70px; width: 660px; display: grid; gap: 48px; }
+.cover .talks .who { font-size: 16px; font-weight: 700; color: var(--signal); text-transform: uppercase; letter-spacing: .04em; }
+.cover .talks h2 { font-size: 42px; margin-top: 10px; }
+.cover .when { position: absolute; left: 79px; bottom: 54px; font-size: 16px; font-weight: 700; letter-spacing: .04em; }
+
+/* Stats */
+.stats { display: grid; grid-template-columns: repeat(4, 206px); margin-top: 64px; }
+.stat b { display: block; font-size: 61px; }
+.stat span { display: block; font-size: 19px; color: var(--muted); margin-top: 10px; }
+.stats.big { grid-template-columns: repeat(2, 418px); margin-top: 48px; }
+.stats.big b { font-size: 53px; color: var(--signal); }
+.stats.big span { font-size: 23px; }
+
+/* Partner grids */
+.partners { margin-top: 56px; display: grid; gap: 52px 24px; grid-template-columns: repeat(var(--cols, 3), 1fr); width: 1128px; }
+.partners.media { display: flex; flex-wrap: wrap; justify-content: center; }
+.partners.media .partner { width: 360px; }
+.partner .kicker { margin-bottom: 10px; }
+.partner .card { height: var(--h, 120px); display: flex; align-items: center; justify-content: center; padding: 12px; box-sizing: border-box; }
+.partner.strategic { grid-column: 1 / -1; }
+.partner.strategic .logo-box { --lw: 440px; }
+.partner .name { margin-top: 10px; text-align: center; color: var(--muted); font-size: 17px; font-weight: 700; }
+
+/* Season */
+.season { display: flex; justify-content: center; gap: 140px; margin-top: 90px; }
+.season div { text-align: center; }
+.season b { display: block; font-size: 52px; }
+.season .today b { color: var(--signal); }
+.season span { display: block; margin-top: 14px; font-size: 18px; color: var(--muted); }
+.venue-strip { margin: 110px auto 0; width: 890px; padding: 26px; text-align: center; font-size: 22px; font-weight: 700; color: var(--violet); text-transform: uppercase; }
+
+/* Screenshot + side panel */
+.split { display: grid; grid-template-columns: 780px 300px; gap: 30px; margin-top: 42px; height: 410px; }
+.split .shot { width: 100%; height: 100%; object-fit: cover; object-position: top; border: 6px solid var(--panel); box-sizing: border-box; }
+.split .aside { background: center / cover no-repeat; position: relative; padding: 36px 30px; box-sizing: border-box; }
+.split .aside::before { content: ""; position: absolute; inset: 0; background: rgb(22 14 34 / 20%); }
+.split .aside > * { position: relative; }
+
+/* Organizers */
+.people { display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); gap: 38px 0; margin-top: 46px; text-align: center; }
+.people .portrait { width: 140px; height: 140px; margin: 0 auto 14px; }
+.people b { font-size: 22px; }
+
+/* Next meeting */
+.next { display: grid; grid-template-columns: repeat(var(--cols, 2), 1fr); gap: 24px; margin-top: 44px; }
+.next .card { padding: 28px; min-height: 340px; box-sizing: border-box; display: flex; flex-direction: column; }
+.next h3 { font-size: 30px; margin-top: 22px; flex: 1; }
+.next .who { display: flex; align-items: center; gap: 14px; font-size: 21px; font-weight: 700; color: var(--violet); }
+.next .who .portrait { width: 64px; height: 64px; }
+
+/* Agenda */
+.agenda { margin-top: 44px; display: grid; gap: 34px; }
+.agenda .row { display: grid; grid-template-columns: 126px 1fr auto; align-items: center; gap: 0 20px; }
+.agenda time { font-size: 26px; font-weight: 700; color: var(--violet); align-self: start; }
+.agenda .who { font-size: 24px; font-weight: 700; color: var(--violet); }
+.agenda h3 { font-size: 30px; margin-top: 6px; }
+.agenda .faces { display: flex; gap: 12px; }
+.agenda .faces .portrait { width: 100px; height: 100px; }
+
+/* Talk intro */
+.talk-intro { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: 100%; padding-bottom: 40px; box-sizing: border-box; }
+.talk-intro .portrait { width: 190px; height: 190px; margin-bottom: 28px; border: 4px solid rgb(255 255 255 / 15%); }
+.talk-intro .who { font-size: 28px; font-weight: 700; color: var(--signal); text-transform: uppercase; letter-spacing: .04em; }
+.talk-intro h2 { font-size: 64px; margin-top: 22px; max-width: 1100px; }
+.talk-intro p { font-size: 32px; color: var(--muted); margin-top: 18px; max-width: 1100px; }
+
+/* PDF export (?print-pdf), see deck.js */
+@page { size: 1280px 720px; margin: 0; }
+.deck-print, .deck-print body { overflow: visible; height: auto; margin: 0; }
+.deck-print .reveal, .deck-print .reveal .slides { position: static; width: 1280px; height: auto; overflow: visible; transform: none; inset: auto; }
+.deck-print .reveal .slides > section { display: block !important; position: relative !important; width: 1280px; height: 720px; overflow: hidden; margin: 0; break-before: page; top: auto; left: auto; transform: none; opacity: 1; visibility: visible; }
+.print-number { position: absolute; top: 38px; right: 75px; font-size: 32px; font-weight: 700; color: var(--purple); z-index: 2; }
+.deck-print .reveal .slides > section:first-child { break-before: auto; }
