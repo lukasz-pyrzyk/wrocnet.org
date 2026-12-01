@@ -40,7 +40,7 @@ venue = load_yaml(File.read(File.join(ROOT, "_data/location.yml"))).fetch("venue
 
 def person(id, speakers)
   speaker = speakers.fetch(id) { abort "Unknown speaker id: #{id}" }
-  { name: "#{speaker.fetch('imie')} #{speaker.fetch('nazwisko')}", photo: speaker["photo"] }
+  { name: "#{speaker.fetch('imie')} #{speaker.fetch('nazwisko')}", photo: speaker["photo"].to_s.empty? ? "/assets/images/speakers/placeholder.png" : speaker["photo"] }
 end
 
 def meeting_data(post, speakers)
