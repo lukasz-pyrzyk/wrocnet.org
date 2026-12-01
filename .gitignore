@@ -6,5 +6,9 @@ _site/
 .bundle/
 vendor/
 !assets/vendor/
+!slides/meetings/shared/vendor/
 Gemfile.lock
 .DS_Store
+
+# Opening deck PDFs exported by slides/meetings/export-pdf.sh
+slides/meetings/*/*.pdf

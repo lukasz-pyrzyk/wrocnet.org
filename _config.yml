@@ -124,6 +124,7 @@ exclude:
   - vendor/ruby/
   - AGENTS.md
   - office
+  - slides/meetings
   - .github
 
 plugins:
