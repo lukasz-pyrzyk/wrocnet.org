@@ -1,5 +1,5 @@
 ---
-title: '174\. spotkanie Wroc.NET - SqlSizer i agenci AI w SRE (Gołębiowski, Warda)'
+title: '174\. spotkanie Wroc.NET - SqlSizer i agent AI SRE (Gołębiowski, Warda)'
 date: 2027-01-19
 time: "18:00:00"
 categories: spotkania
@@ -9,14 +9,14 @@ meetup_attendees: 0
 header:
   image: /assets/images/2027-01-19-174-meetup.jpg
   teaser: /assets/images/2027-01-19-174-meetup.jpg
-  image_description: "Baner 174. spotkania Wroc.NET: Marcin Gołębiowski - SqlSizer w PowerShell; Szymon Warda - agent AI diagnozuje awarię"
+  image_description: "Baner 174. spotkania Wroc.NET: Marcin Gołębiowski - SqlSizer w PowerShell; Szymon Warda - Agenta AI SRE może wdrożyć każdy, ale czy Cię na to stać?"
 talks:
 - title: 'Microsoft SQL database data management in PowerShell with SqlSizer'
   banner_title: 'Zarządzanie danymi MSSQL w PowerShell z SqlSizer'
   speaker_ids:
   - marcin-golebiowski
-- title: 'Awaria o 2:00 w nocy: agent AI stawia diagnozę, zanim ktokolwiek odbierze telefon'
-  banner_title: 'Awaria o 2:00: agent AI stawia diagnozę'
+- title: 'Agenta AI SRE może wdrożyć każdy, ale czy Cię na to stać?'
+  banner_title: 'Agent AI SRE: czy Cię na to stać?'
   speaker_ids:
   - szymon-warda
 - title: 'Panel dyskusyjny z uczestnikami'
@@ -36,9 +36,11 @@ Programista .NET z dłuższym stażem. Aktualnie rozwija i utrzymuje systemy ban
 
 {% include talk.html index=1 %}
 
-Jest 2:00 w nocy, system przestaje działać. Zanim ktokolwiek odbierze telefon, agent AI ma już diagnozę. Co musi się wydarzyć, żeby taki scenariusz zadziałał?
+Chcesz agenta AI SRE? A wiesz, ile będzie Cię kosztowała diagnoza? 10 centów czy 7 dolarów? I ile razy agent zbada alerty, które zespół od lat ignoruje?
 
-Porozmawiamy o observability i o tym, jak poprawnie ułożyć wielu agentów do zadań SRE. Sprawdzimy też, jak zarządzać audytowalnością ich pracy. Na koniec policzymy, ile to kosztuje i co właściwie daje.
+Lepszy model czy lepszy harness? Gdzie optymalizować harness i czy podłączenie nowego źródła wiedzy zawsze ma sens? Jak automatycznie budować bazę wiedzy agenta, żeby wdrożenie się zwróciło? Jak uczyć agenta na jego diagnozach i jak monitorować koszty?
+
+Odpowiedzi poparte liczbami z agenta zbudowanego na HolmesGPT i Grafanie.
 
 **{% include speaker.html id="szymon-warda" %}**
 
