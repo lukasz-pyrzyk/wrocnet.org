@@ -43,8 +43,8 @@ window.DECK = {
         ]
       },
       {
-        "title": "Awaria o 2:00 w nocy: agent AI stawia diagnozę, zanim ktokolwiek odbierze telefon",
-        "short_title": "Awaria o 2:00: agent AI stawia diagnozę",
+        "title": "Agenta AI SRE może wdrożyć każdy, ale czy Cię na to stać?",
+        "short_title": "Agent AI SRE: czy Cię na to stać?",
         "speakers": [
           {
             "name": "Szymon Warda",
@@ -116,6 +116,16 @@ window.DECK = {
     {
       "name": "Polskie Towarzystwo Informatyczne - Oddział Dolnośląski",
       "logo": "/assets/images/partners/ods-pti.jpg",
+      "role": "Patron honorowy"
+    },
+    {
+      "name": "Krajowa Izba Gospodarcza Elektroniki i Telekomunikacji",
+      "logo": "/assets/images/partners/kigeit.jpg",
+      "role": "Patron honorowy"
+    },
+    {
+      "name": "Polska Izba Informatyki i Telekomunikacji",
+      "logo": "/assets/images/partners/piit.png",
       "role": "Patron honorowy"
     }
   ],

@@ -30,7 +30,8 @@
   const longDate = (iso) => { const [y, m, d] = parts(iso); return `${d} ${MONTHS[m - 1]} ${y}`; };
   const shortDate = (iso) => { const [, m, d] = parts(iso); return `${d} ${SHORT[m - 1]}`; };
   const names = (talk) => talk.speakers.map((s) => s.name).join(", ");
-  const portrait = (person, size) => `<img class="portrait" src="${esc(asset(person.photo))}" alt="${esc(person.name)}"${size ? ` style="width:${size}px;height:${size}px"` : ""}>`;
+  // No grey silhouette on slides: a speaker without a photo shows only the name.
+  const portrait = (person, size) => /placeholder\.png$/.test(person.photo) ? "" : `<img class="portrait" src="${esc(asset(person.photo))}" alt="${esc(person.name)}"${size ? ` style="width:${size}px;height:${size}px"` : ""}>`;
   const header = (kicker, title) => `<div class="kicker">${kicker}</div><h1 class="title">${title}</h1>`;
   const speakerTalks = D.meeting.talks.filter((t) => t.speakers.length);
   // Full title minus the short banner title it starts with ("Short: rest" -> "rest").
@@ -80,7 +81,8 @@
 
     partners(slot) {
       const [strategic, ...others] = D.partners;
-      const cols = others.length <= 4 ? others.length : 3;
+      // Two rows fit under the strategic logo: up to 6 partners in 3 columns, 7-10 in 4-5.
+      const cols = others.length <= 4 ? others.length : others.length <= 6 ? 3 : Math.ceil(others.length / 2);
       const rows = Math.ceil(others.length / cols);
       const logo = (p) => `<div class="logo-box"><img src="${esc(asset(p.logo))}" alt="${esc(p.name)}"></div>`;
       return {
