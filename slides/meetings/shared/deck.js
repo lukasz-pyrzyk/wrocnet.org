@@ -13,7 +13,9 @@
 //   speaker-call, organizers, whatsapp, after-party
 //   next-meeting                talks of the next numbered meeting
 //   agenda      data-times      comma-separated times, one per talk, an extra one = after party
+//               data-panel      adds an optional speakers' panel after the talks; value = time (default "Potem")
 //   talk        data-talk       intro slide of talk N (0-based); data-dim = photo dimming
+//   panel       data-dim        backdrop for a discussion panel with all the evening's speakers
 // Every slide can set data-footer (text or "none"); the default comes from <body data-footer>.
 (function () {
   "use strict";
@@ -198,6 +200,11 @@
         <div class="row"><time>${esc(times[i] || "")}</time>
           <div><div class="who">${esc(names(t) || "Panel dyskusyjny")}</div><h3>${esc(t.title)}</h3></div>
           <div class="faces">${t.speakers.map((p) => portrait(p)).join("")}</div></div>`);
+      if (section.hasAttribute("data-panel")) {
+        rows.push(`<div class="row"><time>${esc(section.dataset.panel || "Potem")}</time>
+          <div><div class="who">Jeśli starczy czasu</div><h3>Panel dyskusyjny z prelegentami</h3></div>
+          <div></div></div>`);
+      }
       if (times.length > D.meeting.talks.length) {
         rows.push(`<div class="row"><time>${esc(times[D.meeting.talks.length])}</time><div><div class="who">After party</div></div><div></div></div>`);
       }
@@ -212,6 +219,25 @@
             <div class="who">${esc(names(t))}</div>
             <h2>${esc(t.short_title)}</h2>
             ${subtitle(t) ? `<p>${esc(subtitle(t))}</p>` : ""}${slot}
+          </div>`,
+        className: "photo",
+        style: `background-image:url('${SHARED}community-wroclaw.jpeg');--dim:${section.dataset.dim || "70%"}`
+      };
+    },
+
+    // Backdrop for a discussion panel with the evening's speakers.
+    panel(slot, section) {
+      const people = speakerTalks.flatMap((t) => t.speakers.map((p) => ({ ...p, talk: t.short_title })));
+      // Without a photo: initials in a brand circle, so the row stays even.
+      const initials = (p) => `<div class="portrait initials">${esc(p.name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2))}</div>`;
+      return {
+        html: `<div class="panel-intro">
+            <div class="kicker signal">${D.meeting.number}. spotkanie Wroc.NET</div>
+            <h2>Panel dyskusyjny</h2>
+            <p>Pytajcie prelegentów</p>
+            <div class="panel-people" style="--cols:${people.length}">
+              ${people.map((p) => `<figure>${portrait(p) || initials(p)}<figcaption><b>${esc(p.name)}</b><span>${esc(p.talk)}</span></figcaption></figure>`).join("")}
+            </div>${slot}
           </div>`,
         className: "photo",
         style: `background-image:url('${SHARED}community-wroclaw.jpeg');--dim:${section.dataset.dim || "70%"}`
