@@ -14,8 +14,10 @@
 //   next-meeting                talks of the next numbered meeting
 //   agenda      data-times      comma-separated times, one per talk, an extra one = after party
 //               data-panel      adds an optional speakers' panel after the talks; value = time (default "Potem")
+//               data-hosts      organizers joining the panel, comma-separated names from _data/organizers.yml
 //   talk        data-talk       intro slide of talk N (0-based); data-dim = photo dimming
 //   panel       data-dim        backdrop for a discussion panel with all the evening's speakers
+//               data-hosts      as in agenda: organizers who join the speakers
 // Every slide can set data-footer (text or "none"); the default comes from <body data-footer>.
 (function () {
   "use strict";
@@ -38,6 +40,12 @@
   const speakerTalks = D.meeting.talks.filter((t) => t.speakers.length);
   // Full title minus the short banner title it starts with ("Short: rest" -> "rest").
   const subtitle = (t) => t.short_title === t.title ? "" : t.title.startsWith(t.short_title) ? t.title.slice(t.short_title.length).replace(/^[\s:\-–]+/, "") : t.title;
+  // Organizers named in data-hosts, in that order.
+  const hostsOf = (section) => (section.dataset.hosts || "").split(",").map((n) => n.trim()).filter(Boolean).map((name) => {
+    const person = D.organizers.find((o) => o.name === name);
+    if (!person) throw new Error(`Unknown organizer in data-hosts: ${name}`);
+    return person;
+  });
   const talkAt = (section) => D.meeting.talks[Number(section.dataset.talk || 0)];
 
   const slides = {
@@ -202,7 +210,7 @@
           <div class="faces">${t.speakers.map((p) => portrait(p)).join("")}</div></div>`);
       if (section.hasAttribute("data-panel")) {
         rows.push(`<div class="row"><time>${esc(section.dataset.panel || "Potem")}</time>
-          <div><div class="who">Jeśli starczy czasu</div><h3>Panel dyskusyjny z prelegentami</h3></div>
+          <div><div class="who">Jeśli starczy czasu</div><h3>Panel dyskusyjny: ${esc(["prelegenci", ...hostsOf(section).map((p) => p.name)].join(", ").replace(/, ([^,]*)$/, " i $1"))}</h3></div>
           <div></div></div>`);
       }
       if (times.length > D.meeting.talks.length) {
@@ -227,14 +235,15 @@
 
     // Backdrop for a discussion panel with the evening's speakers.
     panel(slot, section) {
-      const people = speakerTalks.flatMap((t) => t.speakers.map((p) => ({ ...p, talk: t.short_title })));
+      const people = speakerTalks.flatMap((t) => t.speakers.map((p) => ({ ...p, talk: t.short_title })))
+        .concat(hostsOf(section).map((p) => ({ ...p, talk: "Wroc.NET" })));
       // Without a photo: initials in a brand circle, so the row stays even.
       const initials = (p) => `<div class="portrait initials">${esc(p.name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2))}</div>`;
       return {
         html: `<div class="panel-intro">
             <div class="kicker signal">${D.meeting.number}. spotkanie Wroc.NET</div>
             <h2>Panel dyskusyjny</h2>
-            <p>Pytajcie prelegentów</p>
+            <p>Pytajcie śmiało</p>
             <div class="panel-people" style="--cols:${people.length}">
               ${people.map((p) => `<figure>${portrait(p) || initials(p)}<figcaption><b>${esc(p.name)}</b><span>${esc(p.talk)}</span></figcaption></figure>`).join("")}
             </div>${slot}
